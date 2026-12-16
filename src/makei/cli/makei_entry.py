@@ -10,7 +10,8 @@ from makei import __version__
 from makei import init_project
 from makei.build import BuildEnv
 from makei.cvtsrcpf import CvtSrcPf
-from makei.utils import Colors, colored
+from makei.cvtsrcof import CvtSrcOf
+from makei.utils import Colors, colored, escape_special_chars
 from pathlib import Path
 from makei.iproj_json import IProjJson
 
@@ -29,6 +30,7 @@ def cli():
     add_compile_parser(subparsers)
     add_build_parser(subparsers)
     add_cvtsrcpf_parser(subparsers)
+    add_cvtsrcof_parser(subparsers)
     parser.add_argument(
         '-l', '--log',
         help="log build files and output the make command without executing it; "
@@ -145,6 +147,45 @@ def add_init_parser(subparsers: argparse.ArgumentParser):
     init_parser.set_defaults(handle=handle_init)
 
 
+def add_cvtsrcof_parser(subparsers: argparse.ArgumentParser):
+    cvtsrcof_parser = subparsers.add_parser(
+        'cvtsrcof',
+        help='migrate an overlay source physical file to an IFS save-file artefact',
+        description='Packages the entire source physical file into a save file (QOVLSAV) '
+                    'and copies it to the IFS as <SRCFILE>.FILE in the current directory. '
+                    'Use this for source files whose members will be compiled with CRTOVL.'
+    )
+
+    cvtsrcof_parser.add_argument(
+        "file",
+        help='the name of the source file',
+        metavar='<file>',
+    )
+
+    cvtsrcof_parser.add_argument(
+        "library",
+        help='the name of the library',
+        metavar='<library>',
+    )
+
+    cvtsrcof_parser.add_argument(
+        "-l",
+        "--tolower",
+        help='The generated source file name will be in lowercase.',
+        action='store_true'
+    )
+
+    cvtsrcof_parser.add_argument(
+        "-t",
+        "--text",
+        help='The generated source file will include the member text as a comment.',
+        action='store_true'
+    )
+
+    cvtsrcof_parser.set_defaults(tolower=False)
+    cvtsrcof_parser.set_defaults(handle=handle_cvtsrcof)
+
+
 def add_cvtsrcpf_parser(subparsers: argparse.ArgumentParser):
     cvtsrcpf_parser = subparsers.add_parser(
         'cvtsrcpf',
@@ -237,17 +278,31 @@ def extract_subdirs_from_rules_mk(rules_mk_path):
 def parse_rules_mk_for_targets(rules_mk_path, filename_upper, show_location=False, first_only=False):
     """Parse Rules.mk file and return targets matching the given filename."""
     build_targets = []
+    # Split filename into stem + ext for wildcard matching
+    filename_parts = filename_upper.rsplit(".", 1)
+    filename_ext = filename_parts[1] if len(filename_parts) == 2 else ""
+    filename_stem = filename_parts[0]
     with rules_mk_path.open("r") as f:
         for raw_line in f:
             line = raw_line.strip()
             if not line or line.startswith("#") or ":" not in line:
                 continue  # skip blank lines, comments, or malformed lines
             target, deps = map(str.strip, line.split(":", 1))
-            dep_list = [dep.upper() for dep in deps.split()]
+            dep_list = [dep.upper().replace(r'\#', '#') for dep in deps.split()]
+            resolved_target = None
             if filename_upper in dep_list:
-                build_targets.append(target)
+                resolved_target = escape_special_chars(target)
+            # Wildcard match: e.g. "%.MODULE: %.rpgle" matches "hello.rpgle"
+            elif filename_ext:
+                for dep in dep_list:
+                    if dep.startswith("%.") and dep[2:] == filename_ext:
+                        # Resolve wildcard target: "%.MODULE" -> "HELLO.MODULE"
+                        resolved_target = (filename_stem + "." + target[2:]) if target.startswith("%.") else target
+                        break
+            if resolved_target is not None:
+                build_targets.append(resolved_target)
                 if show_location:
-                    print(colored(f"Found target '{target}' in {rules_mk_path}", Colors.OKGREEN))
+                    print(colored(f"Found target '{resolved_target}' in {rules_mk_path}", Colors.OKGREEN))
                 if first_only:
                     break  # Stop after finding the first matching target
     return build_targets
@@ -330,7 +385,8 @@ def handle_compile(args):
             # Pass each file individually to read_and_filter_rules_mk
             targets_from_rule = read_and_filter_rules_mk([name])
             targets.extend([t.upper() for t in targets_from_rule])
-    print(colored("targets: " + ', '.join(targets), Colors.OKBLUE))
+    targets1 = ([BuildEnv._unescape_special_chars(t.upper()) for t in targets])
+    print(colored("targets: " + ', '.join(targets1), Colors.OKBLUE))
     build_env = BuildEnv(targets, args.make_options, get_override_vars(args), trace=args.log)
     if args.log:
         build_env.dump_resolved_makefile()
@@ -377,12 +433,28 @@ def handle_cvtsrcpf(args):
     """
     if args.log:
         print(colored("Warning: --trace has no effect on 'cvtsrcpf' command.", Colors.WARNING))
-    iasp = ""
-    iproj_path = Path.cwd() / "iproj.json"
-    if iproj_path.exists():
-        iproj = IProjJson.from_file(iproj_path)
-        iasp = iproj.iasp
+    iasp = os.environ.get("iasp") or ""
+    if not iasp:
+        iproj_path = Path.cwd() / "iproj.json"
+        if iproj_path.exists():
+            iproj = IProjJson.from_file(iproj_path)
+            iasp = iproj.iasp
     CvtSrcPf(args.file, args.library, args.tolower, args.ccsid, args.text, iasp=iasp).run()
+
+
+def handle_cvtsrcof(args):
+    """
+    Processing the cvtsrcof command
+    """
+    if args.log:
+        print(colored("Warning: --trace has no effect on 'cvtsrcof' command.", Colors.WARNING))
+    iasp = os.environ.get("iasp") or ""
+    if not iasp:
+        iproj_path = Path.cwd() / "iproj.json"
+        if iproj_path.exists():
+            iproj = IProjJson.from_file(iproj_path)
+            iasp = iproj.iasp
+    CvtSrcOf(args.file, args.library, args.tolower, None, args.text, iasp=iasp).run()
 
 
 def get_override_vars(args):

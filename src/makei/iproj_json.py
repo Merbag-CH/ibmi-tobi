@@ -70,6 +70,14 @@ class IProjJson:
                 return src_dict[key]
             return default_value
 
+        def get_usr_libl(key_capital, key_lower, src_dict):
+            """Accept both 'preUsrLibl' (capital L) and 'preUsrlibl' (lowercase l)"""
+            if key_capital in src_dict:
+                return src_dict[key_capital]
+            if key_lower in src_dict:
+                return src_dict[key_lower]
+            return []
+
         try:
             with file_path.open() as file:
                 iproj_json = json.load(file)
@@ -83,13 +91,21 @@ class IProjJson:
                     else:
                         objlib = curlib
 
-                pre_usr_libl = list(map(parse_all_variables, with_default_value("preUsrlibl", [], iproj_json)))
+                pre_usr_libl = list(map(parse_all_variables, get_usr_libl("preUsrLibl", "preUsrlibl", iproj_json)))
 
-                post_usr_libl = list(map(parse_all_variables, with_default_value("postUsrlibl", [], iproj_json)))
+                post_usr_libl = list(map(parse_all_variables, get_usr_libl("postUsrLibl", "postUsrlibl", iproj_json)))
                 include_path = list(map(parse_all_variables, with_default_value("includePath", [], iproj_json)))
 
                 tgt_ccsid = with_default_value("tgtCcsid", "*JOB", iproj_json)
                 set_ibm_i_env_cmd = list(map(parse_all_variables, with_default_value("setIBMiEnvCmd", [], iproj_json)))
+                if "iasp" in iproj_json and iproj_json["iasp"]:
+                    print(colored(
+                        "WARNING: 'iasp' in iproj.json is deprecated and no longer supported.\n"
+                        "         Remove 'iasp' from iproj.json and set the environment variable instead:\n"
+                        "           export iasp=<IASP_NAME>\n"
+                        "         or pass it via: makei build -e iasp=<IASP_NAME>",
+                        Colors.WARNING))
+                    sys.exit(1)
                 iasp = parse_all_variables(with_default_value("iasp", DEFAULT_IASP, iproj_json))
                 extensions = with_default_value("extensions", {}, iproj_json)
                 return IProjJson(

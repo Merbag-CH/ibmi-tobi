@@ -44,6 +44,8 @@ def test_wildcard_recipes_variables():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.containing_dir == test_dir
     assert rules_mk.subdirs == []
@@ -182,6 +184,8 @@ def test_from_file():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     variables1 = [
         "private DFTACTGRP = *NO",
@@ -260,6 +264,8 @@ def test_custom_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     commands0 = [
         "@$(call echo_cmd,=== Creating [CRTSBSD.FILE] from custom recipe)",
@@ -319,6 +325,8 @@ def test_dtaara_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
 
     assert rules_mk.src_obj_mapping["LASTORDNO.DTAARA"] == ["LASTORDNO.DTAARA"]
@@ -370,6 +378,8 @@ def test_dtaq_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
 
     assert rules_mk.src_obj_mapping["ORDERS.DTAQ"] == ["ORDERS.DTAQ"]
@@ -421,6 +431,8 @@ def test_pfsql_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
 
     assert rules_mk.containing_dir == data_dir
@@ -476,6 +488,8 @@ def test_dds_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["ARTICLE.PF"] == ["ARTICLE.FILE"]
     assert rules_mk.src_obj_mapping["ART301D.DSPF"] == ["ART301D.FILE"]
@@ -570,6 +584,8 @@ def test_src_obj_mapping():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["LONGSOURCEFILENAME.RPGLE"] == ["OBSCURE.MODULE"]
     assert rules_mk.src_obj_mapping["HELLO.RPGLE"] == ["HELLO.PGM", "HELLO.MODULE"]
@@ -646,10 +662,12 @@ def test_src_obj_mapping_from_root_folder():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["HELLOP.RPGLE"] == ["HELLO.MODULE"]
     assert rules_mk.containing_dir == test_dir
-    assert rules_mk.subdirs == ["inner"]
+    assert rules_mk.subdirs == ["innerdir1", "innerdir2"]
     assert rules_mk.targets == expected_targets
 
     assert rules_mk.rules[0].variables == []
@@ -659,7 +677,7 @@ def test_src_obj_mapping_from_root_folder():
     assert rules_mk.rules[0].target == "HELLO.MODULE"
     assert (
         str(rules_mk)
-        == """SUBDIRS := inner
+        == """SUBDIRS := innerdir1 innerdir2
 
 MODULEs := HELLO.MODULE
 
@@ -694,6 +712,8 @@ def test_src_obj_mapping_from_subfolder():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["TEST.SQLRPGLE"] == ["TESTX.MODULE"]
     assert rules_mk.containing_dir == test_dir
@@ -740,6 +760,8 @@ def test_src_obj_mapping_from_subfolder1():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["TEST.SQLRPGLE"] == ["TEST2.PGM"]
     assert rules_mk.containing_dir == test_dir
@@ -788,6 +810,8 @@ def test_pgm_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.containing_dir == data_dir
     assert rules_mk.subdirs == []
@@ -887,6 +911,8 @@ def test_relativepath_subfolder1():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     # assert rules_mk.src_obj_mapping['HELLO.RPGLE'] == ['HELLO.PGM']
     assert rules_mk.containing_dir == test_dir
@@ -934,6 +960,8 @@ def test_relativepath_subfolder2():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.containing_dir == test_dir
     assert rules_mk.subdirs == ["QRPGLESRC"]
@@ -972,6 +1000,8 @@ def test_relativepath_subfolder3():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     # assert rules_mk.src_obj_mapping['HELLO.RPGLE'] == ['HELLO.PGM']
     assert rules_mk.containing_dir == test_dir
@@ -1019,6 +1049,8 @@ def test_relativepath_rules():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.containing_dir == test_dir
     assert rules_mk.subdirs == [
@@ -1058,6 +1090,8 @@ def test_sql_recipe():
         "QMQRYs": ["VALUSE.QMQRY"],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.containing_dir == data_dir
     assert rules_mk.targets == expected_targets
@@ -1123,6 +1157,8 @@ def test_trg_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["ORD700A.SYSTRG"] == ["ORD700A.TRG"]
     assert rules_mk.src_obj_mapping["MYPF1.PF"] == ["MYPF1.FILE"]
@@ -1214,6 +1250,8 @@ def test_opmrpg_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["MAINPGM.RPG"] == ["MAINPGM.PGM"]
     assert rules_mk.src_obj_mapping["CPY02.RPG"] == ["CPY02.PGM"]
@@ -1289,6 +1327,8 @@ def test_opmsqlrpg_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["MAINPGM22.SQLRPG"] == ["MAINPGM22.PGM"]
     assert rules_mk.containing_dir == data_dir
@@ -1345,6 +1385,8 @@ def test_cbl_recipe():
         "QMQRYs": [],
         "WSCSTs": [],
         "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
     }
     assert rules_mk.src_obj_mapping["SIMPLE.CBL"] == ["SIMPLE.PGM"]
     assert rules_mk.containing_dir == data_dir
@@ -1375,5 +1417,552 @@ SIMPLE.PGM_RECIPE=CBL_TO_PGM_RECIPE
 SIMPLE.PGM_SRC=SIMPLE.CBL
 SIMPLE.PGM_DEP=DATACPY.CBL
 SIMPLE.PGM_RECIPE=CBL_TO_PGM_RECIPE
+"""
+    )
+
+
+def test_txt_custom():
+    # Test loading from a valid file
+    rules_mk = RulesMk.from_file(data_dir / "txt.rules.mk", data_dir)
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": [],
+        "LFs": [],
+        "DSPFs": [],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": [],
+        "SRVPGMs": [],
+        "PGMs": [],
+        "MENUs": [],
+        "PNLGRPs": [],
+        "QMQRYs": [],
+        "WSCSTs": [],
+        "MSGs": [],
+        "TXTs": ["SAMPLE1.TXT"],
+        "OVLs": [],
+    }
+    commands0 = [
+        "@$(call echo_cmd,=== Creating [SAMPLE1.TXT] from custom recipe)",
+        'system -s "CPYFRMSTMF FROMSTMF(\'$(SRCPATH)/sample1.txt\') TOMBR(\'/QSYS.LIB/'
+        '$(BUILDLIB).LIB/QTXTSRC.FILE/SAMPLE1.MBR\')"',
+        'system -s "CHGPFM FILE($(BUILDLIB)/QTXTSRC) MBR(SAMPLE1) SRCTYPE(TXT) TEXT(\'SP for SAMPLE1\')"',
+        'system -s "RUNSQLSTM SRCFILE($(BUILDLIB)/QTXTSRC) SRCMBR(SAMPLE1) COMMIT(*NONE) NAMING(*SYS)"',
+        "@$(call echo_success_cmd,End of creating SAMPLE1.TXT!)",
+    ]
+    assert rules_mk.containing_dir == data_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+    assert rules_mk.rules[0].variables == []
+    assert rules_mk.rules[0].commands == commands0
+    assert rules_mk.rules[0].dependencies == ["sample1.txt"]
+    assert rules_mk.rules[0].include_dirs == []
+    assert rules_mk.rules[0].target == "SAMPLE1.TXT"
+    assert rules_mk.rules[0].source_file is None
+    assert rules_mk.build_context is None
+    assert (
+        str(rules_mk.rules[0])
+        == """SAMPLE1.TXT_CUSTOM_RECIPE=true
+SAMPLE1.TXT : sample1.txt
+\t@$(call echo_cmd,=== Creating [SAMPLE1.TXT] from custom recipe)
+\tsystem -s "CPYFRMSTMF FROMSTMF('$(SRCPATH)/sample1.txt') TOMBR('/QSYS.LIB/$(BUILDLIB).LIB/QTXTSRC.FILE/SAMPLE1.MBR')"
+\tsystem -s "CHGPFM FILE($(BUILDLIB)/QTXTSRC) MBR(SAMPLE1) SRCTYPE(TXT) TEXT('SP for SAMPLE1')"
+\tsystem -s "RUNSQLSTM SRCFILE($(BUILDLIB)/QTXTSRC) SRCMBR(SAMPLE1) COMMIT(*NONE) NAMING(*SYS)"
+\t@$(call echo_success_cmd,End of creating SAMPLE1.TXT!)
+"""
+    )
+    assert (
+        str(rules_mk)
+        == """TXTs := SAMPLE1.TXT
+
+
+SAMPLE1.TXT_CUSTOM_RECIPE=true
+SAMPLE1.TXT : sample1.txt
+\t@$(call echo_cmd,=== Creating [SAMPLE1.TXT] from custom recipe)
+\tsystem -s "CPYFRMSTMF FROMSTMF('$(SRCPATH)/sample1.txt') TOMBR('/QSYS.LIB/$(BUILDLIB).LIB/QTXTSRC.FILE/SAMPLE1.MBR')"
+\tsystem -s "CHGPFM FILE($(BUILDLIB)/QTXTSRC) MBR(SAMPLE1) SRCTYPE(TXT) TEXT('SP for SAMPLE1')"
+\tsystem -s "RUNSQLSTM SRCFILE($(BUILDLIB)/QTXTSRC) SRCMBR(SAMPLE1) COMMIT(*NONE) NAMING(*SYS)"
+\t@$(call echo_success_cmd,End of creating SAMPLE1.TXT!)
+"""
+    )
+
+
+def test_menu_recipe():
+    # Test loading from a valid file
+    rules_mk = RulesMk.from_file(data_dir / "menu.rules.mk", data_dir)
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": [],
+        "LFs": [],
+        "DSPFs": ["FOO.FILE"],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": [],
+        "SRVPGMs": [],
+        "PGMs": [],
+        "MENUs": ["FOOP.MENU"],
+        "PNLGRPs": [],
+        "QMQRYs": [],
+        "WSCSTs": [],
+        "MSGs": ["FOO1.MSGF"],
+        "TXTs": [],
+        "OVLs": [],
+    }
+    assert rules_mk.src_obj_mapping["FOO.MNUDDS"] == ["FOO.FILE"]
+    assert rules_mk.src_obj_mapping["FOOQQ.MNUCMD"] == ["FOO1.MSGF"]
+    assert rules_mk.containing_dir == data_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+
+    assert rules_mk.rules[0].variables == []
+    assert rules_mk.rules[0].commands == []
+    assert rules_mk.rules[0].dependencies == []
+    assert rules_mk.rules[0].include_dirs == []
+    assert rules_mk.rules[0].target == "FOO.FILE"
+    assert rules_mk.rules[0].source_file == "foo.mnudds"
+    assert (
+        str(rules_mk.rules[0])
+        == """FOO.FILE_SRC=foo.mnudds
+FOO.FILE_DEP=
+FOO.FILE_RECIPE=DSPF_TO_FILE_RECIPE
+"""
+    )
+
+    assert rules_mk.rules[1].variables == []
+    assert rules_mk.rules[1].commands == []
+    assert rules_mk.rules[1].dependencies == []
+    assert rules_mk.rules[1].include_dirs == []
+    assert rules_mk.rules[1].target == "FOO1.MSGF"
+    assert rules_mk.rules[1].source_file == "fooqq.mnucmd"
+    assert (
+        str(rules_mk.rules[1])
+        == """FOO1.MSGF_SRC=fooqq.mnucmd
+FOO1.MSGF_DEP=
+FOO1.MSGF_RECIPE=MNUCMD_TO_MSGF_RECIPE
+"""
+    )
+
+    assert rules_mk.rules[2].variables == []
+    assert rules_mk.rules[2].commands == []
+    assert rules_mk.rules[2].dependencies == ["FOO1.MSGF"]
+    assert rules_mk.rules[2].include_dirs == []
+    assert rules_mk.rules[2].target == "FOOP.MENU"
+    assert rules_mk.rules[2].source_file == "FOO.FILE"
+    assert (
+        str(rules_mk.rules[2])
+        == """FOOP.MENU_SRC=FOO.FILE
+FOOP.MENU_DEP=FOO1.MSGF
+FOOP.MENU_RECIPE=FILE_MSGF_TO_MENU_RECIPE
+"""
+    )
+
+    assert (
+        str(rules_mk)
+        == """DSPFs := FOO.FILE
+MENUs := FOOP.MENU
+MSGs := FOO1.MSGF
+
+
+FOO.FILE_SRC=foo.mnudds
+FOO.FILE_DEP=
+FOO.FILE_RECIPE=DSPF_TO_FILE_RECIPE
+FOO1.MSGF_SRC=fooqq.mnucmd
+FOO1.MSGF_DEP=
+FOO1.MSGF_RECIPE=MNUCMD_TO_MSGF_RECIPE
+FOOP.MENU_SRC=FOO.FILE
+FOOP.MENU_DEP=FOO1.MSGF
+FOOP.MENU_RECIPE=FILE_MSGF_TO_MENU_RECIPE
+"""
+    )
+
+
+def test_wildcardcust():
+    root_dir = data_dir / "qmqry_wildcard"
+    root_rules_mk = RulesMk.from_file(root_dir / "wildcardcust.rules.mk", root_dir)
+    assert root_rules_mk.containing_dir == root_dir
+    assert root_rules_mk.subdirs == ["QQMQRYSRC"]
+    assert root_rules_mk.rules == []
+
+    test_dir = data_dir / "qmqry_wildcard" / "QQMQRYSRC"
+    rules_mk = RulesMk.from_file(test_dir / "Rules.mk", test_dir)
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": [],
+        "LFs": [],
+        "DSPFs": [],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": [],
+        "SRVPGMs": [],
+        "PGMs": [],
+        "MENUs": [],
+        "PNLGRPs": [],
+        "QMQRYs": ["HELLOX.QMQRY"],
+        "WSCSTs": [],
+        "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
+    }
+    assert rules_mk.containing_dir == test_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+
+    commands = [
+        "@$(call echo_cmd,=== Creating [HELLOX.QMQRY] from custom recipe)",
+        'system "ADDLIBLE LIB(TOBITEST) POSITION(*FIRST)"',
+        "@$(call echo_success_cmd,End of creating HELLOX.QMQRY!)",
+    ]
+
+    assert rules_mk.rules[0].variables == []
+    assert rules_mk.rules[0].commands == commands
+    assert rules_mk.rules[0].dependencies == ["HELLOX.qmqry"]
+    assert rules_mk.rules[0].include_dirs == []
+    assert rules_mk.rules[0].target == "HELLOX.QMQRY"
+    assert rules_mk.rules[0].source_file is None
+
+    assert (
+        str(rules_mk)
+        == "QMQRYs := HELLOX.QMQRY\n\n\n"
+           "HELLOX.QMQRY_CUSTOM_RECIPE=true\n"
+           "HELLOX.QMQRY : $(d)/HELLOX.qmqry\n"
+           "\t@$(call echo_cmd,=== Creating [HELLOX.QMQRY] from custom recipe)\n"
+           '\tsystem "ADDLIBLE LIB(TOBITEST) POSITION(*FIRST)"\n'
+           "\t@$(call echo_success_cmd,End of creating HELLOX.QMQRY!)\n"
+    )
+
+
+def test_hash():
+    # Test loading from a valid file
+    rules_mk = RulesMk.from_file(data_dir / "hash.rules.mk", data_dir)
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": ['\\#SAMPLE.FILE'],
+        "LFs": [],
+        "DSPFs": [],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": ['HE\\#LLO.MODULE'],
+        "SRVPGMs": [],
+        "PGMs": [],
+        "MENUs": [],
+        "PNLGRPs": [],
+        "QMQRYs": [],
+        "WSCSTs": [],
+        "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
+    }
+    assert rules_mk.src_obj_mapping["#SAMPLE.PF"] == ['\\#SAMPLE.FILE']
+    assert rules_mk.src_obj_mapping["HE#LLO.RPGLE"] == ['HE\\#LLO.MODULE']
+    assert rules_mk.containing_dir == data_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+
+    # Test #SAMPLE.FILE rule
+    assert rules_mk.rules[0].variables == []
+    assert rules_mk.rules[0].commands == []
+    assert rules_mk.rules[0].dependencies == []
+    assert rules_mk.rules[0].include_dirs == []
+    assert rules_mk.rules[0].target == r"\#SAMPLE.FILE"
+    assert rules_mk.rules[0].source_file == "#sample.pf"
+    assert (
+        str(rules_mk.rules[0])
+        == """HASHESCAPE_SAMPLE.FILE_SRC=HASHESCAPE_sample.pf
+HASHESCAPE_SAMPLE.FILE_DEP=
+HASHESCAPE_SAMPLE.FILE_RECIPE=PF_TO_FILE_RECIPE
+""")
+    # Test HELLO#.MODULE rule
+    assert rules_mk.rules[1].variables == []
+    assert rules_mk.rules[1].commands == []
+    assert rules_mk.rules[1].dependencies == []
+    assert rules_mk.rules[1].include_dirs == []
+    assert rules_mk.rules[1].target == r"HE\#LLO.MODULE"
+    assert rules_mk.rules[1].source_file == "he#llo.rpgle"
+    assert (
+        str(rules_mk.rules[1])
+        == """HEHASHESCAPE_LLO.MODULE_SRC=heHASHESCAPE_llo.rpgle
+HEHASHESCAPE_LLO.MODULE_DEP=
+HEHASHESCAPE_LLO.MODULE_RECIPE=RPGLE_TO_MODULE_RECIPE
+""")
+
+    # Test full RulesMk string output
+    assert (
+        str(rules_mk)
+        == """PFs := HASHESCAPE_SAMPLE.FILE
+MODULEs := HEHASHESCAPE_LLO.MODULE
+
+
+HASHESCAPE_SAMPLE.FILE_SRC=HASHESCAPE_sample.pf
+HASHESCAPE_SAMPLE.FILE_DEP=
+HASHESCAPE_SAMPLE.FILE_RECIPE=PF_TO_FILE_RECIPE
+HEHASHESCAPE_LLO.MODULE_SRC=heHASHESCAPE_llo.rpgle
+HEHASHESCAPE_LLO.MODULE_DEP=
+HEHASHESCAPE_LLO.MODULE_RECIPE=RPGLE_TO_MODULE_RECIPE
+""")
+
+
+def test_dollar():
+    # Test loading from a valid file
+    rules_mk = RulesMk.from_file(data_dir / "dollar.rules.mk", data_dir)
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": ['$SAMPLE.FILE'],
+        "LFs": [],
+        "DSPFs": [],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": ['DOLLAR$.MODULE'],
+        "SRVPGMs": [],
+        "PGMs": [],
+        "MENUs": [],
+        "PNLGRPs": [],
+        "QMQRYs": [],
+        "WSCSTs": [],
+        "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
+    }
+    assert rules_mk.src_obj_mapping["$SAMPLE.PF"] == ['$SAMPLE.FILE']
+    assert rules_mk.src_obj_mapping["DOLLAR$.RPGLE"] == ['DOLLAR$.MODULE']
+    assert rules_mk.containing_dir == data_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+
+    # Test #SAMPLE.FILE rule
+    assert rules_mk.rules[0].variables == []
+    assert rules_mk.rules[0].commands == []
+    assert rules_mk.rules[0].dependencies == []
+    assert rules_mk.rules[0].include_dirs == []
+    assert rules_mk.rules[0].target == r"$SAMPLE.FILE"
+    assert rules_mk.rules[0].source_file == "$sample.pf"
+    assert (
+        str(rules_mk.rules[0])
+        == """DOLLARESCAPE_SAMPLE.FILE_SRC=DOLLARESCAPE_sample.pf
+DOLLARESCAPE_SAMPLE.FILE_DEP=
+DOLLARESCAPE_SAMPLE.FILE_RECIPE=PF_TO_FILE_RECIPE
+""")
+    # Test HELLO#.MODULE rule
+    assert rules_mk.rules[1].variables == []
+    assert rules_mk.rules[1].commands == []
+    assert rules_mk.rules[1].dependencies == []
+    assert rules_mk.rules[1].include_dirs == []
+    assert rules_mk.rules[1].target == r"DOLLAR$.MODULE"
+    assert rules_mk.rules[1].source_file == "dollar$.rpgle"
+    assert (
+        str(rules_mk.rules[1])
+        == """DOLLARDOLLARESCAPE_.MODULE_SRC=dollarDOLLARESCAPE_.rpgle
+DOLLARDOLLARESCAPE_.MODULE_DEP=
+DOLLARDOLLARESCAPE_.MODULE_RECIPE=RPGLE_TO_MODULE_RECIPE
+""")
+
+    # Test full RulesMk string output
+    assert (
+        str(rules_mk)
+        == """PFs := DOLLARESCAPE_SAMPLE.FILE
+MODULEs := DOLLARDOLLARESCAPE_.MODULE
+
+
+DOLLARESCAPE_SAMPLE.FILE_SRC=DOLLARESCAPE_sample.pf
+DOLLARESCAPE_SAMPLE.FILE_DEP=
+DOLLARESCAPE_SAMPLE.FILE_RECIPE=PF_TO_FILE_RECIPE
+DOLLARDOLLARESCAPE_.MODULE_SRC=dollarDOLLARESCAPE_.rpgle
+DOLLARDOLLARESCAPE_.MODULE_DEP=
+DOLLARDOLLARESCAPE_.MODULE_RECIPE=RPGLE_TO_MODULE_RECIPE
+""")
+
+
+def test_custom_recipe_with_dollar():
+    rules_mk = RulesMk.from_file(data_dir / "dollar_custom.rules.mk", data_dir)
+
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": [],
+        "LFs": [],
+        "DSPFs": [],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": [],
+        "SRVPGMs": [],
+        "PGMs": ["ORD$$$700.PGM"],
+        "MENUs": [],
+        "PNLGRPs": [],
+        "QMQRYs": [],
+        "WSCSTs": [],
+        "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
+    }
+    assert rules_mk.containing_dir == data_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+
+    rule = rules_mk.rules[0]
+    assert rule.target == "ORD$$$700.PGM"
+    assert rule.source_file is None
+    assert rule.dependencies == ["ord$$700.pgm.rpgle"]
+    assert rule.variables == []
+    assert rule.include_dirs == []
+    assert rule.commands == [
+        "@$(call echo_cmd,=== Creating [ORD$$$700.PGM] from custom recipe)",
+        'cl "ADDLIBLE LIB(TOBI$$TST) POSITION(*FIRST)"',
+        'cl "ADDLIBLE LIB(WCA4IBOB) POSITION(*FIRST)"',
+        "@$(call echo_success_cmd,End of creating ORD$$$700.PGM!)",
+    ]
+
+    # $ in target → DOLLARESCAPE_; $$ in dep → $$$$$$$$; $$ in cl args → \\$\\$
+    assert str(rule) == (
+        "ORDDOLLARESCAPE_DOLLARESCAPE_DOLLARESCAPE_700.PGM_CUSTOM_RECIPE=true\n"
+        "ORDDOLLARESCAPE_DOLLARESCAPE_DOLLARESCAPE_700.PGM : ord$$$$$$$$700.pgm.rpgle\n"
+        "\t@$(call echo_cmd,=== Creating [ORD\\$$\\$$\\$$700.PGM] from custom recipe)\n"
+        "\t@printf '%s\\n' 'cl \"ADDLIBLE LIB(TOBI$$$$TST) POSITION(*FIRST)\"'\n"
+        "\t@cl \"ADDLIBLE LIB(TOBI\\$$\\$$TST) POSITION(*FIRST)\"\n"
+        "\tcl \"ADDLIBLE LIB(WCA4IBOB) POSITION(*FIRST)\"\n"
+        "\t@$(call echo_success_cmd,End of creating ORD\\$$\\$$\\$$700.PGM!)\n"
+    )
+
+    assert str(rules_mk) == (
+        "PGMs := ORDDOLLARESCAPE_DOLLARESCAPE_DOLLARESCAPE_700.PGM\n\n\n"
+        "ORDDOLLARESCAPE_DOLLARESCAPE_DOLLARESCAPE_700.PGM_CUSTOM_RECIPE=true\n"
+        "ORDDOLLARESCAPE_DOLLARESCAPE_DOLLARESCAPE_700.PGM : ord$$$$$$$$700.pgm.rpgle\n"
+        "\t@$(call echo_cmd,=== Creating [ORD\\$$\\$$\\$$700.PGM] from custom recipe)\n"
+        "\t@printf '%s\\n' 'cl \"ADDLIBLE LIB(TOBI$$$$TST) POSITION(*FIRST)\"'\n"
+        "\t@cl \"ADDLIBLE LIB(TOBI\\$$\\$$TST) POSITION(*FIRST)\"\n"
+        "\tcl \"ADDLIBLE LIB(WCA4IBOB) POSITION(*FIRST)\"\n"
+        "\t@$(call echo_success_cmd,End of creating ORD\\$$\\$$\\$$700.PGM!)\n"
+    )
+
+
+def test_single_cmd_pgm_rpgle_recipe():
+    rules_mk = RulesMk.from_file(data_dir / "single_cmd_pgm.rules.mk", data_dir)
+
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": [],
+        "LFs": [],
+        "DSPFs": [],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": [],
+        "SRVPGMs": [],
+        "PGMs": ["ORD700.PGM"],
+        "MENUs": [],
+        "PNLGRPs": [],
+        "QMQRYs": [],
+        "WSCSTs": [],
+        "MSGs": [],
+        "TXTs": [],
+        "OVLs": [],
+    }
+    assert rules_mk.containing_dir == data_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+
+    rule = rules_mk.rules[0]
+    assert rule.target == "ORD700.PGM"
+    assert rule.source_file is None
+    assert rule.dependencies == ["ord700.pgm.rpgle"]
+    assert rule.variables == []
+    assert rule.include_dirs == []
+    assert rule.commands == [
+        "@$(call echo_cmd,=== Creating [ORD700.PGM] from custom recipe)",
+        'cl "ADDLIBLE LIB(TOBITEST) POSITION(*FIRST)"',
+        "@$(call echo_success_cmd,End of creating ORD700.PGM!)",
+    ]
+
+    # Single cl command → routed through PGM.RPGLE_TO_PGM_RECIPE, not CUSTOM_RECIPE.
+    # The cl wrapper is stripped and the inner CL string becomes _CRTCMD.
+    assert str(rule) == (
+        "ORD700.PGM_CRTCMD=ADDLIBLE LIB(TOBITEST) POSITION(*FIRST)\n"
+        "ORD700.PGM_SRC=ord700.pgm.rpgle\n"
+        "ORD700.PGM_DEP=\n"
+        "ORD700.PGM_RECIPE=PGM.RPGLE_TO_PGM_RECIPE\n"
+    )
+
+    assert str(rules_mk) == (
+        "PGMs := ORD700.PGM\n\n\n"
+        "ORD700.PGM_CRTCMD=ADDLIBLE LIB(TOBITEST) POSITION(*FIRST)\n"
+        "ORD700.PGM_SRC=ord700.pgm.rpgle\n"
+        "ORD700.PGM_DEP=\n"
+        "ORD700.PGM_RECIPE=PGM.RPGLE_TO_PGM_RECIPE\n"
+    )
+
+
+def test_ovl_recipe():
+    # Test loading from a valid file
+    rules_mk = RulesMk.from_file(data_dir / "ovl.rules.mk", data_dir)
+    expected_targets = {
+        "TRGs": [],
+        "DTAARAs": [],
+        "DTAQs": [],
+        "SQLs": [],
+        "BNDDs": [],
+        "PFs": [],
+        "LFs": [],
+        "DSPFs": [],
+        "PRTFs": [],
+        "CMDs": [],
+        "MODULEs": [],
+        "SRVPGMs": [],
+        "PGMs": [],
+        "MENUs": [],
+        "PNLGRPs": [],
+        "QMQRYs": [],
+        "WSCSTs": [],
+        "MSGs": [],
+        "TXTs": [],
+        "OVLs": ["OVLDSIGN.OVL"],
+    }
+    assert rules_mk.src_obj_mapping["DEMOSRC.FILE"] == ["OVLDSIGN.OVL"]
+    assert rules_mk.containing_dir == data_dir
+    assert rules_mk.subdirs == []
+    assert rules_mk.targets == expected_targets
+
+    assert rules_mk.rules[0].variables == []
+    assert rules_mk.rules[0].commands == []
+    assert rules_mk.rules[0].dependencies == []
+    assert rules_mk.rules[0].include_dirs == []
+    assert rules_mk.rules[0].target == "OVLDSIGN.OVL"
+    assert rules_mk.rules[0].source_file == "DEMOSRC.FILE"
+    assert (
+        str(rules_mk.rules[0])
+        == """OVLDSIGN.OVL_SRC=DEMOSRC.FILE
+OVLDSIGN.OVL_DEP=
+OVLDSIGN.OVL_RECIPE=FILE_TO_OVL_RECIPE
+"""
+    )
+    assert (
+        str(rules_mk)
+        == """OVLs := OVLDSIGN.OVL\n\n
+OVLDSIGN.OVL_SRC=DEMOSRC.FILE
+OVLDSIGN.OVL_DEP=
+OVLDSIGN.OVL_RECIPE=FILE_TO_OVL_RECIPE
 """
     )
