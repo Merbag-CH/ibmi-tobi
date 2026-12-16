@@ -104,7 +104,8 @@ else
   
   if [ -n "$precmd" ]; then
     echo ">> precmd: ${precmd}"
-    cl $cl_parms "$precmd"
+    # cl $cl_parms "$precmd"
+    eval $precmd # Using eval to allow system commands in precmd
   fi
   
   cl $cl_parms "$cmd" 
@@ -116,7 +117,8 @@ else
   
   if [ -n "$postcmd" ]; then
     echo ">> postcmd: ${postcmd}"
-    cl $cl_parms "$postcmd"
+    # cl $cl_parms "$postcmd"
+    eval $postcmd # Using eval to allow system commands in postcmd
   fi
   
   if [ $exitCode -eq 0 ]; then

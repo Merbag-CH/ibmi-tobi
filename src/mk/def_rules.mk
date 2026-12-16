@@ -1295,7 +1295,7 @@ define TABLE_TO_FILE_RECIPE =
 	$(eval d = $($@_d))
 	@$(call echo_cmd,"=== Creating SQL TABLE $(call ESCAPE_FOR_RECIPE,$(OBJLIB))/'$(basename $(call REPLACE_TO_HASH,$(call replace_DOLLARESCAPE_2,$(notdir $@))))' from Sql statement ['$(notdir $<)']")
 	$(eval tempFile := $(shell mktemp))
-	$(eval crtcmd := RUNSQLSTM srcstmf('$(tempFile)') dftrdbcol($(call ESCAPE_FOR_RECIPE,$(OBJLIB))) $(RUNSQLFLAGS))
+	$(eval crtcmd := RUNSQLSTM srcstmf('$(tempFile)') $(RUNSQLFLAGS))
 	$(eval mbrtextcmd := $(if $(TEXT),CHGOBJD OBJ($(call ESCAPE_FOR_RECIPE,$(OBJLIB))/$(basename $(notdir $@))) OBJTYPE(*FILE) TEXT('$(subst ','',$(TEXT))')))
 	@$(PRESETUP) \
 	$(SETCURLIBTOOBJLIB) \
@@ -1323,7 +1323,7 @@ define VIEW_TO_FILE_RECIPE =
 	$(eval d = $($@_d))
 	@$(call echo_cmd,"=== Creating SQL VIEW $(call ESCAPE_FOR_RECIPE,$(OBJLIB))/'$(basename $(call REPLACE_TO_HASH,$(call replace_DOLLARESCAPE_2,$(notdir $@))))' from Sql statement ['$(notdir $<)']")
 	$(eval tempFile := $(shell mktemp))
-	$(eval crtcmd := RUNSQLSTM srcstmf('$(tempFile)') dftrdbcol($(call ESCAPE_FOR_RECIPE,$(OBJLIB))) $(RUNSQLFLAGS))
+	$(eval crtcmd := RUNSQLSTM srcstmf('$(tempFile)') $(RUNSQLFLAGS))
 	$(eval mbrtextcmd := $(if $(TEXT),CHGOBJD OBJ($(call ESCAPE_FOR_RECIPE,$(OBJLIB))/$(basename $(notdir $@))) OBJTYPE(*FILE) TEXT('$(subst ','',$(TEXT))')))
 	@$(PRESETUP) \
 	$(SETCURLIBTOOBJLIB) \
