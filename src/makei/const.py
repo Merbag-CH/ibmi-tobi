@@ -29,7 +29,9 @@ TARGET_GROUPS = ["TRG",
                  "PNLGRP",
                  "QMQRY",
                  "WSCST",
-                 "MSG"
+                 "MSG",
+                 "TXT",
+                 "OVL",
                  ]
 
 FILE_TARGETGROUPS_MAPPING = {
@@ -45,9 +47,11 @@ FILE_TARGETGROUPS_MAPPING = {
     "LF": {"LF"},
     "PF": {"PF"},
     "PRTF": {"PRTF"},
-    "FILE": {"PF"},
+    "MNUDDS": {"DSPF"},
+    "FILE": {"PF", "OVL"},
     "MENUSRC": {"MENU"},
     "MENU": {"MENU"},
+    "MNUCMD": {"MSG"},
     "C": {"MODULE"},
     "CPP": {"MODULE"},
     "RPGLE": {"MODULE", "PGM"},
@@ -66,6 +70,7 @@ FILE_TARGETGROUPS_MAPPING = {
     "PNLGRPSRC": {"PNLGRP"},
     "PNLGRP": {"PNLGRP"},
     "SQL": {"QMQRY"},
+    "QMQRY": {"QMQRY"},
     "BND": {"SRVPGM"},
     "ILESRVPGM": {"SRVPGM"},
     "BNDDIR": {"BNDD"},
@@ -80,9 +85,12 @@ FILE_TARGETGROUPS_MAPPING = {
     "SQLSEQ": {"SQL"},
     "SQLUDF": {"SQL"},
     "SQLTRG": {"SQL"},
+    "SQLALIAS": {"SQL"},
+    "SQLUDT": {"SQL"},
     "MSGF": {"MSG"},
     "WSCSTSRC": {"WSCST"},
     "SQLVAR": {"SRVPGM"},
+    "TXT": {"TXT"},
 }
 
 TARGET_TARGETGROUPS_MAPPING = {
@@ -100,6 +108,8 @@ TARGET_TARGETGROUPS_MAPPING = {
     "MSGF": "MSG",
     "WSCST": "WSCST",
     "TRG": "TRG",
+    "TXT": "TXT",
+    "OVL": "OVL",
 }
 
 FILE_TARGET_MAPPING = {
@@ -115,8 +125,11 @@ FILE_TARGET_MAPPING = {
     "LF": {"FILE"},
     "PF": {"FILE"},
     "PRTF": {"FILE"},
+    "MNUDDS": {"FILE"},
+    "FILE": {"FILE", "OVL"},
     "MENUSRC": {"MENU"},
     "MENU": {"MENU"},
+    "MNUCMD": {"MSGF"},
     "C": {"MODULE", "PGM"},
     "CPP": {"MODULE"},
     "RPGLE": {"MODULE", "PGM"},
@@ -135,13 +148,14 @@ FILE_TARGET_MAPPING = {
     "PNLGRPSRC": {"PNLGRP"},
     "PNLGRP": {"PNLGRP"},
     "SQL": {"QMQRY", "SRVPGM"},
+    "QMQRY": {"QMQRY"},
     "BND": {"SRVPGM"},
     "ILESRVPGM": {"SRVPGM"},
     "BNDDIR": {"BNDDIR"},
     "DTAARA": {"DTAARA"},
     "DTAQ": {"DTAQ"},
     "SYSTRG": {"TRG"},
-    "SQLPRC": {"PGM"},
+    "SQLPRC": {"PGM", "SQLPRC"},
     "TABLE": {"FILE"},
     "PFSQL": {"FILE"},
     "VIEW": {"FILE"},
@@ -149,10 +163,12 @@ FILE_TARGET_MAPPING = {
     "SQLALIAS": {"FILE"},
     "SQLSEQ": {"DTAARA"},
     "SQLUDF": {"SRVPGM"},
+    "SQLUDT": {"FILE"},
     "SQLVAR": {"SRVPGM"},
     "SQLTRG": {"PGM"},
     "MSGF": {"MSGF"},
     "WSCSTSRC": {"WSCST"},
+    "TXT": {"TXT"},
 }
 # This is the maximum number of dot seperated parts in the file extensions defined above.
 FILE_MAX_EXT_LENGTH = max(

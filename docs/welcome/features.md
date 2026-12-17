@@ -29,7 +29,7 @@ These IBM i source types can be compiled directly from the IFS
 | :---------- | :-------------------------------------------------------------------- |
 | *CMD        | .CMD                                                                  |
 | *MODULE     | .RPGLE, .CLLE, .C, .SQLC, .CPP, .SQLCPP, .SQLRPGLE, .CBLLE, .SQLCBLLE |
-| *PGM        | .PGM.RPGLE, .PGM.SQLRPGLE, .PGM.C, .PGM.CBLLE, .PGM.SQLCBLLE, .RPGLE, .SQLRPGLE          |
+| *PGM        | .PGM.RPGLE, .PGM.SQLRPGLE, .PGM.C, .PGM.CBLLE, .PGM.SQLCBLLE, .RPGLE, .SQLRPGLE, .PGM.CLLE, .CLLE          |
 | *SRVPGM     | .BND                                                                  |
 
 Note:
@@ -57,6 +57,27 @@ These older IBM i source types are compiled directly from the IFS using the CRTF
 Note:
 
 * OPM COBOL .CBL cannot be supported because the OPM COBOL compiler calls RCLRSC which cannot be run from PASE
+
+
+## Support MENU from DSPF object and MSGF object
+
+* The `*MENU` object can be created from a `DSPF` object and an `MSGF` object. The `MSGF` is generated from `.MNUCMD` source using the `mnucmd_to_msgf.py` support, allowing menu definitions to be built from `DSPF` + `MSGF`.
+
+Example `Rules.mk`:
+
+```make
+FOO.FILE: foo.mnudds
+FOO1.MSGF: fooqq.mnucmd
+FOOP.MENU: FOO.FILE FOO1.MSGF
+```
+
+Where:
+* `FOO.FILE` — the display file object (`*FILE`) compiled from `foo.mnudds`
+* `FOO1.MSGF` — the message file object (`*MSGF`) compiled from `fooqq.mnucmd`
+* `FOOP.MENU` — the menu object (`*MENU`) that depends on both `FOO.FILE` and `FOO1.MSGF`
+
+> **Note:** TOBi also supports building a `*MENU` from `.MENUSRC` source (listed in the supported object types table above via the `CRTFRMSTMF` open source project).
+
 
 ## Support CL pseudo-source
 
@@ -117,6 +138,79 @@ The set of SQL commands to create the object is stored in a file with the given 
 
 Generic SQL statements with file extension .SQL are executed using RUNSQLSTM
 
+### SQL procedures (.SQLPRC)
+
+A `.SQLPRC` source file can be built in two ways. Which one you get depends on the target in `Rules.mk`.
+
+| Procedure kind                | Rules.mk entry                  | What happens                                                                      |
+| :---------------------------- | :------------------------------ | :-------------------------------------------------------------------------------- |
+| Internal      | `MYPROC.PGM: myproc.sqlprc`     | Runs the `CREATE OR REPLACE PROCEDURE` and creates a `*PGM` object.                |
+| External | `EXTPROC.SQLPRC: extproc.sqlprc`| Runs the statement to register the procedure in `QSYS2.SYSROUTINES`. No `*PGM` is created. |
+
+If your `.SQLPRC` is an external procedure, use as below 
+
+`EXTPROC.SQLPRC: extproc.sqlprc`.
+
+Examples:
+
+```make
+# Internal SQL procedure -> creates *PGM
+MYPROC.PGM: myproc.sqlprc
+
+# External SQL procedure -> registered only
+EXTPROC.SQLPRC: extproc.sqlprc
+```
+
+The build log shows `Creating SQL PROCEDURE ...` for internal procedures and `Registering external SQL PROCEDURE ...` for external ones.
+
+## Support Overlay (*OVL) object
+
+> **Note:**
+> TOBi currently supports overlays with data type `*AFPU` only. `*AFPDS` is not supported.
+
+> **Note:** IBM i *OVL object names are limited to a maximum of 8 characters. The target name in Rules.mk must match the member name in the Source Overlay File. If the target name exceeds 8 characters, TOBi stops the build and displays an error asking you to rename the target.
+
+An overlay object (`*OVL`) is created with `CRTOVL`, which needs a member of an Source Overlay File. Because overlay source members are not plain text, they cannot be stored as individual IFS source files. Instead, the whole Source Overlay File is packaged as a save file and copies to IFS as `<SRCOVLFILE>.FILE`. During the build, TOBi restores the Source Overlay File from that save file and runs `CRTOVL` against the member that has the same name as the target in `Rules.mk`.
+
+| Object Type | Target Extension | Source                                | CL Command |
+| :---------- | :--------------- | :------------------------------------ | :--------- |
+| *OVL        | .OVL             | `<SRCFOVLILE>.FILE`                   | CRTOVL     |
+
+### Prerequisite: 
+
+#### Required licensed program
+* The IBM i server where the overlay is built must have the **IBM Advanced Function Printing Utilities** licensed program installed, since it provides the overlay creation support (`CRTOVL`) used by the build. Make sure this and any other required services are installed on the server before building overlays.
+
+#### Create Source Overlay File and member in IBM i server
+* The user must create the Source Overlay File and its member on the IBM i server before using TOBi to build the overlay object.
+
+#### Prerequisite: Migrate the Source Overlay File to the IFS
+
+* The Source Overlay File (the source overlay file holding the overlay members) must exist on the IBM i and must first be migrated to the IFS using the below command:
+```
+makei cvtsrcof <srcovlfile> <library>
+```
+
+This saves the Source Overlay File into a save file and copies it to the current directory as `<SRCOVLFILE>.FILE`. Use `-l` / `--tolower` to generate a lowercase file name. Once the migration is done, the overlay object can be created by the build.
+
+Example `Rules.mk`:
+
+```make
+OVLDSIGN.OVL: DEMOSRC.FILE
+```
+
+Where:
+* `OVLDSIGN.OVL` — `OVLDSIGN` is overlay object (`*OVL`) to create, it's the same name as the overlay source member name
+* `DEMOSRC.FILE` — `DEMOSRC` is the save file artefact created by `makei cvtsrcof` from the source overlay file that is created in IBM i server
+
+Optional `CRTOVL` settings can be given with the `OVL_DATATYPE` variable (default `*AFPU`) and `TEXT`:
+
+```make
+OVLDSIGN.OVL: private OVL_DATATYPE := *AFPU
+OVLDSIGN.OVL: private TEXT := My overlay description
+```
+
+
 ### TEXT Parameter for SQL Objects
 
 When creating SQL objects (TABLE, PFSQL, etc.), the object text description is determined by:
@@ -139,4 +233,21 @@ incremental {
 }
 
 CREATE OR REPLACE TABLE ...
+```
+
+## IASP Support
+
+TOBi supports building objects into an Independent Auxiliary Storage Pool (IASP). Set the `iasp` environment variable before running any build or compile command — no changes to `iproj.json` are needed. TOBi automatically calls `SETASPGRP` for the job when `iasp` is set.
+
+**Export in your PASE session:**
+
+```bash
+export iasp=IASP1
+makei build
+```
+
+**Pass inline with the `-e` flag:**
+
+```bash
+makei build -e iasp=IASP1
 ```

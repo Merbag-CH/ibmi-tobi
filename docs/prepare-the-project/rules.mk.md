@@ -191,7 +191,19 @@ MOD_TGTRLS = V7R3M0
 
 The above two examples are equivalent. Note the use of wildcards for overriding compile settings for objects of the same type.
 
-The above two examples are equivalent. Note the use of wildcards for overriding compile settings for objects of the same type.
+> [!NOTE]
+>
+> If the target and source share the same extension (e.g. `%.QMQRY: %.qmqry`), the source files **must** be placed in a subdirectory with its own `Rules.mk`. Placing them in the root directory will cause build failures.
+>
+> ```makefile
+> # Root Rules.mk
+> SUBDIRS = QQMQRYSRC
+> ```
+>
+> ```makefile
+> # QQMQRYSRC/Rules.mk
+> %.QMQRY: %.qmqry
+> ```
 
 ### Overriding with Wildcards
 
@@ -209,6 +221,56 @@ MOD_TEXT := SAMPLE2
 
 EMP.MODULE: private TGTRLS := V7R4M0
 EMP.MODULE: EMP.RPGLE A.TABLE
+```
+
+## Supporting # and $ in Source and Target Name
+
+TOBi supports source and target names containing special characters such as # and $
+
+The following examples show the format for using # and $ in source and target names in the Rules.mk file.
+
+### Source and Target with \#
+
+> [!NOTE]
+>
+> In Make syntax, # is used to indicate a comment, so a literal # must be escaped as \\# to be treated as part of the source or target name.
+
+```text
+SA\#MPLE.MODULE: SA\#MPLE.RPGLE
+SA\#MPLE.PGM: SA\#MPLE.MODULE
+```
+
+### Source and Target with $
+
+```text
+SA$MPLE.MODULE: SA$MPLE.RPGLE
+SA$MPLE.PGM: SA$MPLE.MODULE
+```
+
+### Using $ Names in Custom Commands
+
+When a custom command passes a name that contains `$` as a plain argument, such as `liblist -a`, put the name in single quotes. This applies to `$` only.
+
+```text
+SAMPLE$12.FILE: sample$12.pf
+	qsh -c "liblist -a 'TOBI$TEST'"
+```
+
+
+When the library name is passed as a parameter such as `LIB(...)`, the single quotes are not needed:
+
+```text
+ORD\#700.FILE: ord\#700.pf
+	cl "ADDLIBLE LIB(TOBI$TEST) POSITION(*FIRST)"
+```
+
+### Compiling Sources with # or $ in the Name
+
+When you compile a source file whose name contains `#` or `$` with `makei compile` (or `makei c`), put the file name in single quotes so the shell passes it through unchanged.
+
+```bash
+makei c -f 'SA$MPLE.RPGLE'
+makei c -f 'SA#MPLE.RPGLE'
 ```
 
 ## Further reading
